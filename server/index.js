@@ -14,10 +14,13 @@ const wss = new WebSocketServer({
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
+  console.log("healthcheck");
   res.json({ status: "ok" });
 });
 
 wss.on("connection", (socket) => {
+  let hcInterval = null;
+
   console.log("WebSocket client connected");
 
   socket.on("error", console.error);
@@ -29,8 +32,19 @@ wss.on("connection", (socket) => {
     }),
   );
 
+  hcInterval = setInterval(() => {
+    console.log("server status");
+    socket.send(
+      JSON.stringify({
+        type: "serverStatus",
+        payload: { status: "running" },
+      }),
+    );
+  }, 10000);
+
   socket.on("close", () => {
     console.log("WebSocket client disconnected");
+    clearInterval(hcInterval);
   });
 });
 

@@ -4,23 +4,44 @@ import shared from "./widgets/shared.module.css"; //maybe move this one.
 import { ConnectionContext } from "../providers/ConnectionProvider";
 
 import getHealthcheck from "../api/getHealtcheck";
+import { parseWSEvent } from "../utils/websocketEvent";
 
 export default function Footer({}) {
   const connectionContext = useContext(ConnectionContext);
-  const { connection } = connectionContext
-    ? connectionContext.state
-    : ({ state: "error" } as any);
+  const connectionCtxt = connectionContext;
 
-  const [healthcheck, setHealthCheck] = useState({});
+  const [healthcheck, setHealthCheck] = useState("disconnected");
 
-  useEffect(() => {
+  (useEffect(() => {
     const _init = async function () {
-      const connectable = await getHealthcheck();
-      console.log(connectable);
+      let connection = null;
+
+      if (connectionCtxt?.state.socket) {
+        connection = connectionCtxt.state.socket;
+      }
+
+      await getHealthcheck().catch(() => {
+        setHealthCheck("Server disabled");
+        return;
+      });
+
+      if (connection !== null) {
+        connection.addEventListener("message", (WSEvent) => {
+          const { event, payload } = parseWSEvent(WSEvent.data);
+
+          if (event !== "serverStatus") return;
+
+          setHealthCheck(payload.status);
+        });
+      }
+      return () => {
+        setHealthCheck("disconnected");
+      };
     };
 
     _init();
-  });
+  }),
+    [connectionContext]);
 
   return (
     <footer className={styles.footer}>
@@ -46,7 +67,7 @@ export default function Footer({}) {
           </g>
         </svg>
       </div>
-      <div className={styles.connectionStatus}>{connection}</div>
+      <div className={styles.connectionStatus}>{healthcheck}</div>
     </footer>
   );
 }

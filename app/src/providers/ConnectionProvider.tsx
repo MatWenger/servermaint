@@ -15,7 +15,7 @@ type ConnectionStatus = "connecting" | "connected" | "disconnected";
 type ConnectionContextValue = {
   state: {
     status: ConnectionStatus;
-    connection: WebSocket | null;
+    socket: WebSocket | null;
   };
   actions: {
     setConnectionStatus: Dispatch<SetStateAction<ConnectionStatus>>;
@@ -30,23 +30,30 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
   const [connectionStatus, setConnectionStatus] =
     useState<ConnectionStatus>("disconnected");
 
-  const socket = useRef<WebSocket | null>(null);
+  const [socket, setSocket] = useState<WebSocket | null>(null);
 
   useEffect(() => {
+    function connect() {
+      console.log("connect");
+
+      ws.onopen = () => {
+        setConnectionStatus("connected");
+        setSocket(ws);
+      };
+
+      ws.onerror = (error) => {
+        console.log(error);
+      };
+
+      ws.onclose = () => {
+        console.log("close");
+        setConnectionStatus("disconnected");
+        setSocket(null);
+      };
+    }
+
     const ws = new WebSocket(websocket);
-    socket.current = ws;
-
-    ws.onopen = () => {
-      console.log("connected");
-    };
-
-    ws.onclose = () => {
-      console.log("closed");
-    };
-
-    ws.onmessage = (event) => {
-      console.log(event);
-    };
+    connect();
 
     return () => {
       ws.onmessage = null;
@@ -57,7 +64,7 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
   return (
     <ConnectionContext.Provider
       value={{
-        state: { status: connectionStatus },
+        state: { status: connectionStatus, socket },
         actions: { setConnectionStatus },
       }}
     >
