@@ -89,6 +89,8 @@ export function ServerList({
   servers: ServerDefinition[];
   limit?: number;
 }) {
+  if (!servers || !servers.length) return <>No Server Data</>;
+
   return (
     <div
       style={{

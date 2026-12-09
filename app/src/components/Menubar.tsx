@@ -6,20 +6,20 @@ import Servers from "./menuItems/Servers";
 import Jobs from "./menuItems/Jobs";
 import Backups from "./menuItems/Backups";
 import Settings from "./menuItems/Settings";
+import { Link } from "react-router-dom";
 
-export default function MenuBar({
-  selectedMenuItem,
-  selectMenuItem,
-}: {
-  selectedMenuItem: string;
-  selectMenuItem: (menuItem: string) => void;
-}) {
+export default function MenuBar({}: {}) {
+  let selectedMenuItem = window.location.pathname;
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuLoading, setMenuLoading] = useState(true);
 
   const handleMenuClick = () => {
     setMenuLoading(false);
     setMenuOpen(!menuOpen);
+  };
+
+  const handleMenuItemClick = () => {
+    setMenuOpen(false);
   };
 
   return (
@@ -61,38 +61,24 @@ export default function MenuBar({
       <menu
         className={`${styles.menu} ${menuLoading ? styles.loading : ""} ${menuOpen ? styles.active : ""}`}
         inert={!menuOpen}
+        onClick={handleMenuItemClick}
       >
         <div className={styles.menuList}>
-          <Overview
-            active={selectedMenuItem === "overview"}
-            menuStateHandler={(key) => {
-              selectMenuItem(key);
-            }}
-          />
-          <Servers
-            active={selectedMenuItem === "servers"}
-            menuStateHandler={(key) => {
-              selectMenuItem(key);
-            }}
-          />
-          <Jobs
-            active={selectedMenuItem === "jobs"}
-            menuStateHandler={(key) => {
-              selectMenuItem(key);
-            }}
-          />
-          <Backups
-            active={selectedMenuItem === "backups"}
-            menuStateHandler={(key) => {
-              selectMenuItem(key);
-            }}
-          />
-          <Settings
-            active={selectedMenuItem === "settings"}
-            menuStateHandler={(key) => {
-              selectMenuItem(key);
-            }}
-          />
+          <Link to="/">
+            <Overview active={selectedMenuItem === "/"} />
+          </Link>
+          <Link to="/servers">
+            <Servers active={selectedMenuItem === "/servers"} />
+          </Link>
+          <Link to="/jobs">
+            <Jobs active={selectedMenuItem === "/jobs"} />
+          </Link>
+          <Link to="/backups">
+            <Backups active={selectedMenuItem === "/backups"} />
+          </Link>
+          <Link to="/settings">
+            <Settings active={selectedMenuItem === "/settings"} />
+          </Link>
         </div>
       </menu>
     </>

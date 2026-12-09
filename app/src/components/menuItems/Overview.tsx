@@ -1,19 +1,8 @@
 import styles from "../menubar.module.css";
 
-export default function Overview({
-  menuStateHandler,
-  active,
-}: {
-  menuStateHandler: (key: string) => void;
-  active: boolean;
-}) {
+export default function Overview({ active }: { active: boolean }) {
   return (
-    <button
-      className={`${styles.menuItem} ${active ? styles.selected : ""}`}
-      onClick={() => {
-        menuStateHandler("overview");
-      }}
-    >
+    <button className={`${styles.menuItem} ${active ? styles.selected : ""}`}>
       {/* <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
