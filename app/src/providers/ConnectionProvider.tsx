@@ -26,6 +26,8 @@ export const ConnectionContext = createContext<
   ConnectionContextValue | undefined
 >(undefined);
 
+let reconnectInterval: number | null = null;
+
 export function ConnectionProvider({ children }: { children: ReactNode }) {
   const [connectionStatus, setConnectionStatus] =
     useState<ConnectionStatus>("disconnected");
@@ -33,12 +35,18 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
   const [socket, setSocket] = useState<WebSocket | null>(null);
 
   useEffect(() => {
+    let ws: WebSocket | null = null;
+
     function connect() {
-      console.log("connect");
+      ws = new WebSocket(websocket);
 
       ws.onopen = () => {
         setConnectionStatus("connected");
         setSocket(ws);
+        if (reconnectInterval !== null) {
+          window.clearInterval(reconnectInterval);
+          reconnectInterval = null;
+        }
       };
 
       ws.onerror = (error) => {
@@ -46,18 +54,24 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
       };
 
       ws.onclose = () => {
-        console.log("close");
         setConnectionStatus("disconnected");
         setSocket(null);
+        if (reconnectInterval === null) {
+          reconnectInterval = window.setInterval(() => {
+            connect();
+          }, 1000);
+        }
       };
     }
 
-    const ws = new WebSocket(websocket);
     connect();
 
     return () => {
-      ws.onmessage = null;
-      ws.close();
+      if (ws) {
+        ws.onmessage = null;
+        ws.close();
+      }
+      setSocket(null);
     };
   }, []);
 
