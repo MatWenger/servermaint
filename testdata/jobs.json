@@ -1,0 +1,33 @@
+[
+  {
+    "jobName": "Palworld Backup",
+    "jobMessage": "Backing up palworld server...",
+    "jobStart": "12/10/2026 08:56",
+    "jobEnd": null
+  },
+  {
+    "jobName": "Palworld Start",
+    "jobMessage": "Starting palworld server \"Friends Server\"",
+    "jobStart": "12/09/2026 08:56",
+    "jobEnd": "12/09/2026 08:58"
+  },
+  {
+    "jobName": "Palworld Shutdown",
+    "jobMessage": "Shutting down palworld server \"Friends Server\"",
+    "jobStart": "12/02/2026 08:56",
+    "jobEnd": "12/02/2026 08:58"
+  },
+  {
+    "jobName": "Valheim Shutdown",
+    "jobMessage": "Shutting down valheim server \"Northlands\"",
+    "jobStart": "11/02/2026 08:56",
+    "jobEnd": "11/02/2026 08:58"
+  },
+  {
+    "jobName": "Valheim Shutdown",
+    "jobMessage": "Shutting down valheim server \"Northlands\"",
+    "jobStart": "11/02/2026 08:56",
+    "jobEnd": "11/02/2026 08:58",
+    "cancelled": true
+  }
+]

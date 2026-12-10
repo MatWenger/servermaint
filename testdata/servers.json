@@ -1,0 +1,38 @@
+[
+  {
+    "game": "Palworld",
+    "name": "Friends World",
+    "image": "/game_heros/palworldsplash.png",
+    "running": true,
+    "activePlayers": 4,
+    "memoryUse": 5.4,
+    "uptime": "2h34m"
+  },
+  {
+    "game": "Valheim",
+    "name": "Northlands",
+    "image": "/game_heros/valheimsplash.png",
+    "running": false,
+    "activePlayers": 0,
+    "memoryUse": 0,
+    "uptime": null
+  },
+  {
+    "game": "Valheim",
+    "name": "Southlands",
+    "image": "/game_heros/valheimsplash.png",
+    "running": false,
+    "activePlayers": 0,
+    "memoryUse": 0,
+    "uptime": null
+  },
+  {
+    "game": "Rust",
+    "name": "Rust Server",
+    "image": "/game_heros/rustsplash.png",
+    "running": false,
+    "activePlayers": 0,
+    "memoryUse": 0,
+    "uptime": null
+  }
+]

@@ -1,3 +1,8 @@
+import { useContext, useEffect, useState } from "react";
+import getHealthcheck from "../../api/getHealtcheck";
+import { parseWSEvent } from "../../utils/websocketEvent";
+import { ConnectionContext } from "../../providers/ConnectionProvider";
+
 import Card from "../shared/Card";
 import styles from "./servers.module.css";
 // import shared from "./shared.module.css";
@@ -82,14 +87,35 @@ function Server({ serverData }: { serverData: any }) {
   );
 }
 
-export function ServerList({
-  servers,
-  limit,
-}: {
-  servers: ServerDefinition[];
-  limit?: number;
-}) {
-  if (!servers || !servers.length) return <>No Server Data</>;
+export function ServerList({ limit }: { limit?: number }) {
+  const [servers, setServers] = useState<ServerDefinition[]>([]);
+
+  const connectionContext = useContext(ConnectionContext);
+  const connectionCtxt = connectionContext;
+
+  (useEffect(() => {
+    const _init = async function () {
+      let connection = null;
+
+      if (connectionCtxt?.state.socket) {
+        connection = connectionCtxt.state.socket;
+      }
+
+      if (connection !== null) {
+        connection.addEventListener("message", (WSEvent) => {
+          const { event, payload } = parseWSEvent(WSEvent.data);
+
+          if (event !== "server.list") return;
+
+          setServers(JSON.parse(payload));
+        });
+      }
+      return () => {};
+    };
+
+    _init();
+  }),
+    [connectionContext]);
 
   return (
     <div

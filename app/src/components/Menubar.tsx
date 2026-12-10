@@ -27,7 +27,7 @@ export default function MenuBar({}: {}) {
       <header className={styles.menuHeader}>
         <img src={serverGlyph} width={36} height={36} />
         <div className={styles.projectName}>Server Maintainer</div>
-        <div className={styles.menuGlyph} onClick={handleMenuClick}>
+        <button className={styles.menuGlyph} onClick={handleMenuClick}>
           {/* <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> */}
           <svg
             className={styles.hamburger}
@@ -56,7 +56,7 @@ export default function MenuBar({}: {}) {
               strokeLinecap="round"
             />
           </svg>
-        </div>
+        </button>
       </header>
       <menu
         className={`${styles.menu} ${menuLoading ? styles.loading : ""} ${menuOpen ? styles.active : ""}`}

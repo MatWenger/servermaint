@@ -1,0 +1,107 @@
+import { useContext, useEffect, useState } from "react";
+import { parseWSEvent } from "../../utils/websocketEvent";
+import { ConnectionContext } from "../../providers/ConnectionProvider";
+import { dateFormatter } from "../../utils/dates";
+
+import styles from "./jobs.module.css";
+import shared from "./shared.module.css";
+
+export type Job = {
+  jobName: string;
+  jobMessage: string | null;
+  jobStart: string;
+  jobEnd: string | null;
+  cancelled?: boolean;
+};
+
+function Job({ job }: { job: Job }) {
+  return (
+    <div className={styles.job}>
+      <div
+        className={`${styles.jobStatus} ${job.jobEnd ? styles.ended : ""} ${job.cancelled ? styles.cancelled : ""}`}
+      ></div>
+      <div className={styles.jobDescription}>
+        <div className={styles.jobName}>
+          {job.jobName} {job.cancelled ? "(Cancelled)" : ""}
+        </div>
+        <div className={styles.jobMessage}>{job.jobMessage}</div>
+      </div>
+      <div className={styles.jobRuntime}>{dateFormatter(job.jobStart)}</div>
+    </div>
+  );
+}
+
+function NoJobHeader({}) {
+  return (
+    <div className={styles.noJobContainer}>
+      <div className={styles.noJobIcon}>
+        {/* <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> */}
+        <svg
+          className={shared.icon}
+          width="800px"
+          height="800px"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M3 10H21M7 3V5M17 3V5M6.2 21H17.8C18.9201 21 19.4802 21 19.908 20.782C20.2843 20.5903 20.5903 20.2843 20.782 19.908C21 19.4802 21 18.9201 21 17.8V8.2C21 7.07989 21 6.51984 20.782 6.09202C20.5903 5.71569 20.2843 5.40973 19.908 5.21799C19.4802 5 18.9201 5 17.8 5H6.2C5.0799 5 4.51984 5 4.09202 5.21799C3.71569 5.40973 3.40973 5.71569 3.21799 6.09202C3 6.51984 3 7.07989 3 8.2V17.8C3 18.9201 3 19.4802 3.21799 19.908C3.40973 20.2843 3.71569 20.5903 4.09202 20.782C4.51984 21 5.07989 21 6.2 21Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <div className={styles.noJobMessage}>No Jobs Running</div>
+    </div>
+  );
+}
+
+export default function JobsList({
+  activeOnly = false,
+}: {
+  activeOnly?: boolean;
+}) {
+  const [jobs, setJobs] = useState<[]>([]);
+
+  const connectionContext = useContext(ConnectionContext);
+  const connectionCtxt = connectionContext;
+
+  (useEffect(() => {
+    const _init = async function () {
+      let connection = null;
+
+      if (connectionCtxt?.state.socket) {
+        connection = connectionCtxt.state.socket;
+      }
+
+      if (connection !== null) {
+        connection.addEventListener("message", (WSEvent) => {
+          const { event, payload } = parseWSEvent(WSEvent.data);
+
+          if (event !== "job.list") return;
+
+          let jobList = JSON.parse(payload).filter((job: Job) => {
+            return activeOnly ? job.jobEnd === null : true;
+          });
+
+          setJobs(jobList);
+        });
+      }
+      return () => {};
+    };
+    _init();
+  }),
+    [connectionContext]);
+  return (
+    <div className={styles.jobList}>
+      {activeOnly && jobs.length === 0 ? (
+        <NoJobHeader />
+      ) : (
+        jobs.map((job) => <Job job={job} />)
+      )}
+    </div>
+  );
+}

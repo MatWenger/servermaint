@@ -1,6 +1,7 @@
 import express from "express";
 import { createServer } from "node:http";
 import { WebSocketServer } from "ws";
+import { readFileSync } from "node:fs";
 
 const app = express();
 const server = createServer(app);
@@ -20,6 +21,7 @@ app.get("/api/health", (req, res) => {
 
 wss.on("connection", (socket) => {
   let hcInterval = null;
+  let serverInterval = null;
 
   console.log("WebSocket client connected");
 
@@ -36,15 +38,38 @@ wss.on("connection", (socket) => {
     console.log("server status");
     socket.send(
       JSON.stringify({
-        type: "serverStatus",
+        type: "server.status",
         payload: { status: "running" },
       }),
     );
   }, 10000);
 
+  serverInterval = setInterval(() => {
+    console.log("server list");
+    const serverList = readFileSync("../testdata/servers.json", "utf8");
+    socket.send(
+      JSON.stringify({
+        type: "server.list",
+        payload: serverList,
+      }),
+    );
+  }, 1000);
+
+  serverInterval = setInterval(() => {
+    console.log("job list");
+    const jobList = readFileSync("../testdata/jobs.json", "utf8");
+    socket.send(
+      JSON.stringify({
+        type: "job.list",
+        payload: jobList,
+      }),
+    );
+  }, 1000);
+
   socket.on("close", () => {
     console.log("WebSocket client disconnected");
     clearInterval(hcInterval);
+    clearInterval(serverInterval);
   });
 });
 

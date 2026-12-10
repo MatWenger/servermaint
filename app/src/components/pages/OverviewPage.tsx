@@ -1,4 +1,3 @@
-import type { ServerDefinition } from "../widgets/ServerList";
 import type { Activity } from "../widgets/ActivityLog";
 
 import styles from "../pages.module.css";
@@ -8,6 +7,7 @@ import PCStatus from "../widgets/PCStatus";
 import Card from "../shared/Card";
 import { ServerList } from "../widgets/ServerList";
 import { ActivityLog } from "../widgets/ActivityLog";
+import JobsList from "../widgets/Jobs";
 
 //testing data
 
@@ -19,27 +19,6 @@ const systemStatus: SystemStatus = {
   ramUsed: 8.2,
   storageUsed: 186,
 };
-
-const serverStatus: ServerDefinition[] = [
-  {
-    game: "Palworld",
-    name: "Friends World",
-    image: "/game_heros/palworldsplash.png",
-    running: true,
-    activePlayers: 4,
-    memoryUse: 5.4,
-    uptime: "2h34m",
-  },
-  {
-    game: "Valheim",
-    name: "Northlands",
-    image: "/game_heros/valheimsplash.png",
-    running: false,
-    activePlayers: 0,
-    memoryUse: 0,
-    uptime: null,
-  },
-];
 
 const activities: Activity[] = [
   {
@@ -103,11 +82,15 @@ export default function OverviewPage({}: {}) {
           <PCStatus status={systemStatus} />
         </Card>
         <h2>Top Active Servers (2)</h2>
-        <ServerList limit={2} servers={serverStatus} />
+        <ServerList limit={2} />
       </div>
       <h2> Recent Activity</h2>
       <Card>
         <ActivityLog limit={3} activities={activities} />
+      </Card>
+      <h2> Jobs</h2>
+      <Card>
+        <JobsList activeOnly={true} />
       </Card>
     </section>
   );
