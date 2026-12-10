@@ -6,7 +6,9 @@
     "running": true,
     "activePlayers": 4,
     "memoryUse": 5.4,
-    "uptime": "2h34m"
+    "uptime": "2h34m",
+    "startTime": "12/10/2026 08:58",
+    "endTime": "null"
   },
   {
     "game": "Valheim",
@@ -15,7 +17,9 @@
     "running": false,
     "activePlayers": 0,
     "memoryUse": 0,
-    "uptime": null
+    "uptime": null,
+    "startTime": "",
+    "endTime": "11/02/2026 08:58"
   },
   {
     "game": "Valheim",
@@ -24,7 +28,9 @@
     "running": false,
     "activePlayers": 0,
     "memoryUse": 0,
-    "uptime": null
+    "uptime": null,
+    "startTime": "",
+    "endTime": "12/02/2026 08:58"
   },
   {
     "game": "Rust",
@@ -33,6 +39,8 @@
     "running": false,
     "activePlayers": 0,
     "memoryUse": 0,
-    "uptime": null
+    "uptime": null,
+    "startTime": "",
+    "endTime": "10/31/2026 08:58"
   }
 ]

@@ -71,6 +71,7 @@ export default function Footer({}) {
           </g>
         </svg>
       </div>
+      <div className={styles.connectionDot}></div>
       <div className={styles.connectionStatus}>{healthcheck}</div>
     </footer>
   );

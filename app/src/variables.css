@@ -20,6 +20,10 @@
     "Segoe UI",
     sans-serif;
 
+  --icon-yellow: #9a8541;
+  --icon-green: #419a65;
+  --icon-red: #9a4141;
+
   /* lightmode colors */
   --bg: #f7f5f7;
   --bg-focus: #f0f0f0;

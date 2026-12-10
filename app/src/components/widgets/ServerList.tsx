@@ -1,10 +1,10 @@
 import { useContext, useEffect, useState } from "react";
-import getHealthcheck from "../../api/getHealtcheck";
 import { parseWSEvent } from "../../utils/websocketEvent";
 import { ConnectionContext } from "../../providers/ConnectionProvider";
 
 import Card from "../shared/Card";
 import styles from "./servers.module.css";
+import { calculateDuration, dateFormatter } from "../../utils/dates";
 // import shared from "./shared.module.css";
 
 export type ServerDefinition = {
@@ -15,6 +15,8 @@ export type ServerDefinition = {
   activePlayers: number;
   memoryUse: number;
   uptime: string | null;
+  startTime: string | null;
+  endTime: string | null;
 };
 
 function Server({ serverData }: { serverData: any }) {
@@ -56,12 +58,12 @@ function Server({ serverData }: { serverData: any }) {
           {serverData.running ? (
             <div>
               Uptime <br />
-              {serverData.uptime}
+              {calculateDuration(serverData.startTime, new Date())}
             </div>
           ) : (
             <div>
               Last Active <br />
-              Yesterday
+              {dateFormatter(serverData.endTime)}
             </div>
           )}
         </div>

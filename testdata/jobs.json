@@ -25,7 +25,7 @@
   },
   {
     "jobName": "Valheim Shutdown",
-    "jobMessage": "Shutting down valheim server \"Northlands\"",
+    "jobMessage": "Shutting down valheim server \"Southlands\"",
     "jobStart": "11/02/2026 08:56",
     "jobEnd": "11/02/2026 08:58",
     "cancelled": true
