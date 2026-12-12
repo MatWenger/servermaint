@@ -3,37 +3,26 @@ import styles from "./footer.module.css";
 import shared from "./widgets/shared.module.css"; //maybe move this one.
 import { ConnectionContext } from "../providers/ConnectionProvider";
 
-import getHealthcheck from "../api/getHealtcheck";
-import { parseWSEvent } from "../utils/websocketEvent";
+import { bindWSEvent } from "../utils/websocketEvent";
 
 export default function Footer({}) {
   const connectionContext = useContext(ConnectionContext);
   const connectionCtxt = connectionContext;
 
-  const [healthcheck, setHealthCheck] = useState("disconnected");
+  const [healthcheck, setHealthCheck] = useState("connecting...");
 
   (useEffect(() => {
     const _init = async function () {
-      let connection = null;
-
       if (connectionCtxt?.state.socket) {
-        connection = connectionCtxt.state.socket;
+        bindWSEvent(
+          connectionCtxt?.state.socket,
+          "server.status",
+          (payload) => {
+            setHealthCheck(payload.status); // this is a string for sure, so cast it.
+          },
+        );
       }
 
-      await getHealthcheck().catch(() => {
-        setHealthCheck("Server disabled");
-        return;
-      });
-
-      if (connection !== null) {
-        connection.addEventListener("message", (WSEvent) => {
-          const { event, payload } = parseWSEvent(WSEvent.data);
-
-          if (event !== "server.status") return;
-
-          setHealthCheck(payload.status);
-        });
-      }
       return () => {
         setHealthCheck("disconnected");
       };

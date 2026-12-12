@@ -1,8 +1,12 @@
+import { useContext, useEffect, useState } from "react";
 import styles from "./pcstatus.module.css";
 import shared from "./shared.module.css";
 import { ProgressBar } from "./shared/ProgressBar";
 
 import type { progressThreshold } from "./shared/ProgressBar";
+import type { SystemStatus } from "../../../../types/system";
+import { ConnectionContext } from "../../providers/ConnectionProvider";
+import { bindWSEvent } from "../../utils/websocketEvent";
 
 const thresholds: progressThreshold[] = [
   { min: 0, max: 59, color: "#53B697" },
@@ -10,7 +14,35 @@ const thresholds: progressThreshold[] = [
   { min: 80, max: 100, color: "#B65353" },
 ];
 
-export default function PCStatus({ status }: { status: SystemStatus }) {
+export default function PCStatus({}: {}) {
+  const [status, setStatus] = useState<SystemStatus | null>(null);
+
+  const connectionContext = useContext(ConnectionContext);
+  const connectionCtxt = connectionContext;
+
+  (useEffect(() => {
+    const _init = async function () {
+      let unbind: null | (() => void);
+
+      if (connectionCtxt?.state.socket) {
+        unbind = bindWSEvent(
+          connectionCtxt?.state.socket,
+          "system.status",
+          (payload) => {
+            setStatus(payload as SystemStatus); // this is a string for sure, so cast it.
+          },
+        );
+      }
+      return () => {
+        unbind?.();
+      };
+    };
+    _init();
+  }),
+    [connectionContext]);
+
+  if (status === null) return <>Loading System Status</>;
+
   return (
     <div className={styles.widgetContainer}>
       <div className={styles.widget}>
@@ -31,7 +63,7 @@ export default function PCStatus({ status }: { status: SystemStatus }) {
         </div>
         <div className={styles.widgetData}>
           <span className={styles.widgetHeader}>CPU</span>
-          <span className={styles.widgetValue}>18%</span>
+          <span className={styles.widgetValue}>{status.cpuUsed}</span>
         </div>
         <ProgressBar value={status.cpuUsed} max={100} thresholds={thresholds} />
       </div>

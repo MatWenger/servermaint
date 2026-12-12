@@ -6,8 +6,7 @@
     "running": true,
     "activePlayers": 4,
     "memoryUse": 5.4,
-    "uptime": "2h34m",
-    "startTime": "12/10/2026 08:58",
+    "startTime": "12/10/2026 14:48:59",
     "endTime": "null"
   },
   {
@@ -17,7 +16,6 @@
     "running": false,
     "activePlayers": 0,
     "memoryUse": 0,
-    "uptime": null,
     "startTime": "",
     "endTime": "11/02/2026 08:58"
   },
@@ -28,7 +26,6 @@
     "running": false,
     "activePlayers": 0,
     "memoryUse": 0,
-    "uptime": null,
     "startTime": "",
     "endTime": "12/02/2026 08:58"
   },
@@ -39,7 +36,6 @@
     "running": false,
     "activePlayers": 0,
     "memoryUse": 0,
-    "uptime": null,
     "startTime": "",
     "endTime": "10/31/2026 08:58"
   }

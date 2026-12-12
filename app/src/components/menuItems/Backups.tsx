@@ -17,7 +17,7 @@ export default function Backups({ active }: { active: boolean }) {
           strokeWidth={0.4}
         />
       </svg>
-      <div>Backups</div>
+      <div>Activity Log</div>
     </button>
   );
 }

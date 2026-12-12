@@ -23,6 +23,9 @@ wss.on("connection", (socket: NodeWebSocket) => {
   let hcInterval = null;
   let serverInterval = null;
   let jobInterval = null;
+  let systemInterval = null;
+  let settingsInterval = null;
+  let activiesInterval = null;
 
   console.log("WebSocket client connected");
 
@@ -67,11 +70,34 @@ wss.on("connection", (socket: NodeWebSocket) => {
     );
   }, 2000);
 
+  systemInterval = setInterval(() => {
+    console.log("system status");
+    const systemStatus = readFileSync("../testdata/system.json", "utf8");
+    socket.send(
+      JSON.stringify({
+        type: "system.status",
+        payload: systemStatus,
+      }),
+    );
+  }, 2000);
+
+  activiesInterval = setInterval(() => {
+    console.log("activities list");
+    const activityLog = readFileSync("../testdata/activities.json", "utf8");
+    socket.send(
+      JSON.stringify({
+        type: "activities.list",
+        payload: activityLog,
+      }),
+    );
+  }, 2000);
+
   socket.on("close", () => {
     console.log("WebSocket client disconnected");
     clearInterval(hcInterval);
     clearInterval(serverInterval);
     clearInterval(jobInterval);
+    clearInterval(systemInterval);
   });
 });
 

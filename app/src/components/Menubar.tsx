@@ -73,8 +73,8 @@ export default function MenuBar({}: {}) {
           <Link to="/jobs">
             <Jobs active={selectedMenuItem === "/jobs"} />
           </Link>
-          <Link to="/backups">
-            <Backups active={selectedMenuItem === "/backups"} />
+          <Link to="/activities">
+            <Backups active={selectedMenuItem === "/activities"} />
           </Link>
           <Link to="/settings">
             <Settings active={selectedMenuItem === "/settings"} />

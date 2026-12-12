@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { parseWSEvent } from "../../utils/websocketEvent";
+import { bindWSEvent } from "../../utils/websocketEvent";
 import { ConnectionContext } from "../../providers/ConnectionProvider";
 
 import Card from "../shared/Card";
@@ -97,27 +97,30 @@ export function ServerList({ limit }: { limit?: number }) {
 
   (useEffect(() => {
     const _init = async function () {
-      let connection = null;
-
+      let unbind: null | (() => void) = null;
       if (connectionCtxt?.state.socket) {
-        connection = connectionCtxt.state.socket;
+        unbind = bindWSEvent(
+          connectionCtxt?.state.socket,
+          "server.list",
+          (payload) => {
+            setServers(
+              (payload as ServerDefinition[]).sort(
+                (a, b) => Number(b.running) - Number(a.running),
+              ),
+            );
+          },
+        );
       }
-
-      if (connection !== null) {
-        connection.addEventListener("message", (WSEvent) => {
-          const { event, payload } = parseWSEvent(WSEvent.data);
-
-          if (event !== "server.list") return;
-
-          setServers(JSON.parse(payload));
-        });
-      }
-      return () => {};
+      return () => {
+        unbind?.();
+      };
     };
 
     _init();
   }),
     [connectionContext]);
+
+  if (servers.length === 0) return <>Loading Servers...</>;
 
   return (
     <div
@@ -128,9 +131,9 @@ export function ServerList({ limit }: { limit?: number }) {
       }}
     >
       {servers.slice(0, limit ? limit : servers.length).map((server) => (
-        <>
+        <div>
           <Server serverData={server} />
-        </>
+        </div>
       ))}
     </div>
   );

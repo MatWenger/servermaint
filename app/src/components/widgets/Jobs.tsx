@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { parseWSEvent } from "../../utils/websocketEvent";
+import { bindWSEvent } from "../../utils/websocketEvent";
 import { ConnectionContext } from "../../providers/ConnectionProvider";
 import { dateFormatter } from "../../utils/dates";
 
@@ -61,37 +61,46 @@ function NoJobHeader({}) {
 
 export default function JobsList({
   activeOnly = false,
+  limit,
 }: {
   activeOnly?: boolean;
+  limit?: number;
 }) {
-  const [jobs, setJobs] = useState<[]>([]);
+  const [jobs, setJobs] = useState<Job[]>([]);
 
   const connectionContext = useContext(ConnectionContext);
   const connectionCtxt = connectionContext;
 
   (useEffect(() => {
     const _init = async function () {
-      let connection = null;
-
+      let unbind: null | (() => void) = null;
       if (connectionCtxt?.state.socket) {
-        connection = connectionCtxt.state.socket;
+        unbind = bindWSEvent(
+          connectionCtxt?.state.socket,
+          "job.list",
+          (payload) => {
+            let displayJobCount = 0;
+            setJobs(
+              (payload as Job[])
+                .filter((job) => {
+                  const toReturn = activeOnly
+                    ? job.cancelled !== true && job.jobEnd === null
+                    : true;
+                  if (toReturn) {
+                    displayJobCount++;
+                  }
+                  return toReturn;
+                })
+                .slice(0, limit ? limit : displayJobCount),
+            );
+          },
+        );
       }
-
-      if (connection !== null) {
-        connection.addEventListener("message", (WSEvent) => {
-          const { event, payload } = parseWSEvent(WSEvent.data);
-
-          if (event !== "job.list") return;
-
-          let jobList = JSON.parse(payload).filter((job: Job) => {
-            return activeOnly ? job.jobEnd === null : true;
-          });
-
-          setJobs(jobList);
-        });
-      }
-      return () => {};
+      return () => {
+        unbind?.();
+      };
     };
+
     _init();
   }),
     [connectionContext]);

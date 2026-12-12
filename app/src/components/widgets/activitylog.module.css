@@ -69,3 +69,7 @@
   font-size: 9px;
   display: inline-block;
 }
+.activityTimestamp {
+  font-size: 12px;
+  padding-top: 6px;
+}
