@@ -72,8 +72,9 @@ export default function JobsList({
   const connectionCtxt = connectionContext;
 
   (useEffect(() => {
+    let unbind: null | (() => void) = null;
+
     const _init = async function () {
-      let unbind: null | (() => void) = null;
       if (connectionCtxt?.state.socket) {
         unbind = bindWSEvent(
           connectionCtxt?.state.socket,
@@ -96,12 +97,13 @@ export default function JobsList({
           },
         );
       }
-      return () => {
-        unbind?.();
-      };
     };
 
     _init();
+
+    return () => {
+      unbind?.();
+    };
   }),
     [connectionContext]);
   return (

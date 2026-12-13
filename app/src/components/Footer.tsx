@@ -12,9 +12,11 @@ export default function Footer({}) {
   const [healthcheck, setHealthCheck] = useState("connecting...");
 
   (useEffect(() => {
+    let unbind: null | (() => void) = null;
+
     const _init = async function () {
       if (connectionCtxt?.state.socket) {
-        bindWSEvent(
+        unbind = bindWSEvent(
           connectionCtxt?.state.socket,
           "server.status",
           (payload) => {
@@ -22,13 +24,14 @@ export default function Footer({}) {
           },
         );
       }
-
-      return () => {
-        setHealthCheck("disconnected");
-      };
     };
 
     _init();
+
+    return () => {
+      unbind?.();
+      setHealthCheck("disconnected");
+    };
   }),
     [connectionContext]);
 

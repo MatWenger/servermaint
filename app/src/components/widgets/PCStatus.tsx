@@ -21,9 +21,9 @@ export default function PCStatus({}: {}) {
   const connectionCtxt = connectionContext;
 
   (useEffect(() => {
-    const _init = async function () {
-      let unbind: null | (() => void);
+    let unbind: null | (() => void);
 
+    const _init = async function () {
       if (connectionCtxt?.state.socket) {
         unbind = bindWSEvent(
           connectionCtxt?.state.socket,
@@ -33,11 +33,11 @@ export default function PCStatus({}: {}) {
           },
         );
       }
-      return () => {
-        unbind?.();
-      };
     };
     _init();
+    return () => {
+      unbind?.();
+    };
   }),
     [connectionContext]);
 

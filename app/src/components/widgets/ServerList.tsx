@@ -96,8 +96,9 @@ export function ServerList({ limit }: { limit?: number }) {
   const connectionCtxt = connectionContext;
 
   (useEffect(() => {
+    let unbind: null | (() => void) = null;
+
     const _init = async function () {
-      let unbind: null | (() => void) = null;
       if (connectionCtxt?.state.socket) {
         unbind = bindWSEvent(
           connectionCtxt?.state.socket,
@@ -111,12 +112,13 @@ export function ServerList({ limit }: { limit?: number }) {
           },
         );
       }
-      return () => {
-        unbind?.();
-      };
     };
 
     _init();
+
+    return () => {
+      unbind?.();
+    };
   }),
     [connectionContext]);
 
