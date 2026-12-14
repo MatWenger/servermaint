@@ -1,4 +1,4 @@
-import styles from "../pages.module.css";
+// import styles from "../pages.module.css";
 import page_styles from "./overviewpage.module.css";
 
 import PCStatus from "../widgets/PCStatus";

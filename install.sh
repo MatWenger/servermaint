@@ -26,3 +26,4 @@ if ((${#hasNodeStr} > 0)); then
 else
   install_scripts/install_node.sh
 fi
+

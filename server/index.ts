@@ -3,8 +3,14 @@ import { createServer } from "node:http";
 import { WebSocketServer, type WebSocket as NodeWebSocket } from "ws";
 import { readFileSync } from "node:fs";
 
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 const app = express();
 const server = createServer(app);
+const frontendDirectory = fileURLToPath(
+  new URL("../app/dist/", import.meta.url),
+);
 
 // Express and WebSocket share the same HTTP server.
 const wss = new WebSocketServer({
@@ -13,10 +19,22 @@ const wss = new WebSocketServer({
 });
 
 app.use(express.json());
+app.use(express.static(frontendDirectory));
 
-app.get("/api/health", (req: Request, res: Response) => {
-  console.log("healthcheck");
-  res.json({ status: "ok" });
+app.post("/api/server/:serverId", async (req, res) => {
+  console.log(req);
+  const verb = req.body.verb;
+  if (!verb) res.status(400).json({ error: "no verb sent" });
+  //POST will contain the verb through 'req.body.verb'
+  //Any other variables will exist is 'req.body' as well.
+
+  res
+    .status(202)
+    .json({ test: `test action on server ${req.params.serverId}` });
+});
+
+app.get("/{*splat}", (req, res) => {
+  res.sendFile(path.join(frontendDirectory, "index.html"));
 });
 
 wss.on("connection", (socket: NodeWebSocket) => {

@@ -21,6 +21,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/jobs" element={<JobsList />} />
             <Route path="/servers" element={<ServerList />} />
             <Route path="/activities" element={<ActivityLog />} />
+            <Route path="*" element={<OverviewPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

@@ -5,6 +5,10 @@ import { ConnectionContext } from "../providers/ConnectionProvider";
 
 import { bindWSEvent } from "../utils/websocketEvent";
 
+export type ServerStatus = {
+  status: string;
+};
+
 export default function Footer({}) {
   const connectionContext = useContext(ConnectionContext);
   const connectionCtxt = connectionContext;
@@ -20,7 +24,7 @@ export default function Footer({}) {
           connectionCtxt?.state.socket,
           "server.status",
           (payload) => {
-            setHealthCheck(payload.status); // this is a string for sure, so cast it.
+            setHealthCheck((payload as ServerStatus).status); // this is a string for sure, so cast it.
           },
         );
       }

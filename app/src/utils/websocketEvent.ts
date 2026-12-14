@@ -1,3 +1,5 @@
+import type { ServerStatus } from "../components/Footer";
+
 function parseWSEvent(weEvent: string) {
   const parsed = JSON.parse(weEvent);
 
@@ -13,12 +15,16 @@ function parseWSEvent(weEvent: string) {
   };
 }
 
+export type WSEvent = {
+  data: string;
+};
+
 export function bindWSEvent(
   connection: WebSocket,
   eventName: string,
-  callback: (payload: object | string) => void,
+  callback: (payload: object | string | ServerStatus) => void,
 ) {
-  const handler = (WSEvent) => {
+  const handler = (WSEvent: WSEvent) => {
     const { event, payload } = parseWSEvent(WSEvent.data);
     if (event !== eventName) return;
     callback(payload);

@@ -5,6 +5,7 @@ import { ConnectionContext } from "../../providers/ConnectionProvider";
 import Card from "../shared/Card";
 import styles from "./servers.module.css";
 import { calculateDuration, dateFormatter } from "../../utils/dates";
+import messageServer from "../../api/messageServer";
 // import shared from "./shared.module.css";
 
 export type ServerDefinition = {
@@ -80,7 +81,20 @@ function Server({ serverData }: { serverData: any }) {
           )}
           {!serverData.running && (
             <>
-              <button className={styles.start}>Start</button>
+              <button
+                onClick={() =>
+                  messageServer(
+                    "1",
+                    {
+                      verb: "start",
+                    },
+                    "post",
+                  )
+                }
+                className={styles.start}
+              >
+                Start
+              </button>
             </>
           )}
         </div>

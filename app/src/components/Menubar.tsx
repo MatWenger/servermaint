@@ -9,9 +9,18 @@ import Settings from "./menuItems/Settings";
 import { Link } from "react-router-dom";
 
 export default function MenuBar({}: {}) {
-  let selectedMenuItem = window.location.pathname;
-  const [menuOpen, setMenuOpen] = useState(false);
+  let selectedMenuItem = [
+    "/",
+    "/servers",
+    "/jobs",
+    "/activities",
+    "/settings",
+  ].includes(window.location.pathname)
+    ? window.location.pathname
+    : "/";
+  console.log(selectedMenuItem);
   const [menuLoading, setMenuLoading] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleMenuClick = () => {
     setMenuLoading(false);

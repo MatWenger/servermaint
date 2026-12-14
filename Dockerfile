@@ -14,12 +14,32 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 # change to the downloaded repo
-WORKDIR /app
+WORKDIR /project
 
 COPY install.sh install.sh
 
-# clone the repo
-# RUN git clone https://github.com/MatWenger/servermaint .
+RUN ./install.sh
 
-# run the install shell
-# CMD ["bash", "./scripts/install.sh"]
+# clone the repo
+RUN git clone https://github.com/MatWenger/servermaint /serverMaint
+
+WORKDIR /serverMaint/app
+
+# run npm install and react build
+RUN bash -c 'export NVM_DIR="$HOME/.nvm"; \
+    . "$NVM_DIR/nvm.sh" && \
+    nvm use default && \
+    npm install && \
+    npm run build'
+
+
+EXPOSE 3001
+
+WORKDIR /serverMaint/server
+
+RUN bash -c 'export NVM_DIR="$HOME/.nvm"; \
+    . "$NVM_DIR/nvm.sh" && \
+    nvm use default && \
+    npm install'
+
+CMD ["bash", "-c", "export NVM_DIR=\"$HOME/.nvm\"; . \"$NVM_DIR/nvm.sh\" && nvm use default && exec npm start"]
