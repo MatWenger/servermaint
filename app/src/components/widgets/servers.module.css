@@ -15,11 +15,6 @@
   grid-row: span 2 / span 2;
 }
 
-.serverName {
-  /* grid-column: span 2; */
-  /* grid-row: 2; */
-}
-
 .serverStatus {
   grid-column-start: 2;
   padding: 2px 12px 0 calc(2ch + 12px);
@@ -50,7 +45,7 @@
 }
 
 .running {
-  background-color: #265d29;
+  background-color: var(--body-green);
   border-color: #52e561;
 }
 

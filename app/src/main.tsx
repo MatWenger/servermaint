@@ -10,21 +10,24 @@ import OverviewPage from "./components/pages/OverviewPage.tsx";
 import { ServerList } from "./components/widgets/ServerList.tsx";
 import JobsList from "./components/widgets/Jobs.tsx";
 import { ActivityLog } from "./components/widgets/ActivityLog.tsx";
+import { NotificationProvider } from "./providers/NotificationProvider.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ConnectionProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<App />}>
-            <Route index element={<OverviewPage />} />
-            <Route path="/jobs" element={<JobsList />} />
-            <Route path="/servers" element={<ServerList />} />
-            <Route path="/activities" element={<ActivityLog />} />
-            <Route path="*" element={<OverviewPage />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <NotificationProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<App />}>
+              <Route index element={<OverviewPage />} />
+              <Route path="/jobs" element={<JobsList />} />
+              <Route path="/servers" element={<ServerList />} />
+              <Route path="/activities" element={<ActivityLog />} />
+              <Route path="*" element={<OverviewPage />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </NotificationProvider>
     </ConnectionProvider>
   </StrictMode>,
 );

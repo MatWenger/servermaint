@@ -3,6 +3,7 @@ import layout from "./layout.module.css";
 import MenuBar from "./components/Menubar";
 import Footer from "./components/Footer";
 import { Outlet } from "react-router-dom";
+import Notifications from "./components/widgets/Notification";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Outlet />
       </section>
       <Footer />
+      <Notifications />
     </div>
   );
 }

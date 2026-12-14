@@ -44,6 +44,7 @@ wss.on("connection", (socket: NodeWebSocket) => {
   let systemInterval = null;
   let settingsInterval = null;
   let activiesInterval = null;
+  let notificationsInterval = null;
 
   console.log("WebSocket client connected");
 
@@ -109,6 +110,20 @@ wss.on("connection", (socket: NodeWebSocket) => {
       }),
     );
   }, 2000);
+
+  notificationsInterval = setInterval(() => {
+    console.log("notifications list");
+    const testNotification = {
+      message: "Server backup failed",
+      type: "warning",
+    };
+    socket.send(
+      JSON.stringify({
+        type: "notifications.list",
+        payload: testNotification,
+      }),
+    );
+  }, 15000);
 
   socket.on("close", () => {
     console.log("WebSocket client disconnected");

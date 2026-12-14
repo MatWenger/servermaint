@@ -6,6 +6,7 @@ import Card from "../shared/Card";
 import styles from "./servers.module.css";
 import { calculateDuration, dateFormatter } from "../../utils/dates";
 import messageServer from "../../api/messageServer";
+import { NotificationContext } from "../../providers/NotificationProvider";
 // import shared from "./shared.module.css";
 
 export type ServerDefinition = {
@@ -21,6 +22,12 @@ export type ServerDefinition = {
 };
 
 function Server({ serverData }: { serverData: any }) {
+  const notificationContext = useContext(NotificationContext);
+
+  if (!notificationContext) throw new Error("Notification Context unreachable");
+
+  const { queueNotification } = notificationContext.actions;
+
   return (
     <Card>
       <div
@@ -82,15 +89,16 @@ function Server({ serverData }: { serverData: any }) {
           {!serverData.running && (
             <>
               <button
-                onClick={() =>
+                onClick={() => {
+                  queueNotification("server 1 starting...");
                   messageServer(
                     "1",
                     {
                       verb: "start",
                     },
                     "post",
-                  )
-                }
+                  );
+                }}
                 className={styles.start}
               >
                 Start
