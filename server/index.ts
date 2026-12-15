@@ -13,7 +13,7 @@ import {
 
 const demoMode = process.env.DEMO_MODE || false;
 
-console.log(demoMode);
+console.log(`demoMode: ${demoMode}`);
 
 const app = express();
 const server = createServer(app);
