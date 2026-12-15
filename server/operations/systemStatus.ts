@@ -1,7 +1,4 @@
 import { spawn } from "node:child_process";
-import { createInterface } from "node:readline";
-
-import { type WebSocket as NodeWebSocket } from "ws";
 
 export function cpuStatus(): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -77,7 +74,7 @@ function normalizeToGB(storage) {
 
   const memory = storage.slice(0, storage.length - 1);
   const unitOfMeasure = storage.slice(-1);
-  return parseInt(memory) * transforms[unitOfMeasure];
+  return parseFloat(memory) * transforms[unitOfMeasure];
 }
 
 export function storageStatus(): Promise<number[]> {
