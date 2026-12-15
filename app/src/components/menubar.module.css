@@ -61,7 +61,7 @@
 }
 
 .selected {
-  background-color: var(--btn-start-action-text);
+  background-color: var(--btn-main-action-background);
   border-radius: 6px;
 }
 

@@ -1,4 +1,4 @@
-function leadingZero(numberIn: number) {
+export function leadingZero(numberIn: number) {
   return `${numberIn <= 9 ? "0" : ""}${numberIn}`;
 }
 

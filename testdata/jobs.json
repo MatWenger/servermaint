@@ -1,33 +1,50 @@
 [
   {
-    "jobName": "Palworld Backup",
-    "jobMessage": "Backing up palworld server...",
-    "jobStart": "12/10/2026 08:56",
-    "jobEnd": null
+    "job": "Check for Update (Daily)",
+    "active": false,
+    "server": "Valheim (3)",
+    "command": "",
+    "cronStamp": "0 3 * * *",
+    "minute": "00",
+    "hour": "3",
+    "dayOfMonth": null,
+    "month": null,
+    "daysOfWeek": null
   },
   {
-    "jobName": "Palworld Start",
-    "jobMessage": "Starting palworld server \"Friends Server\"",
-    "jobStart": "12/09/2026 08:56",
-    "jobEnd": "12/09/2026 08:58"
+    "job": "Backup (Weekly)",
+    "active": true,
+    "server": "Palworld (1)",
+    "command": "",
+    "cronStamp": "0 3 * * 6",
+    "minute": "00",
+    "hour": "3",
+    "dayOfMonth": null,
+    "month": null,
+    "daysOfWeek": 6
   },
   {
-    "jobName": "Palworld Shutdown",
-    "jobMessage": "Shutting down palworld server \"Friends Server\"",
-    "jobStart": "12/02/2026 08:56",
-    "jobEnd": "12/02/2026 08:58"
+    "job": "Check for Update (Monthly)",
+    "active": false,
+    "server": "Palworld (1)",
+    "command": "",
+    "cronStamp": "0 3 1 * *",
+    "minute": "00",
+    "hour": "3",
+    "dayOfMonth": 1,
+    "month": null,
+    "daysOfWeek": null
   },
   {
-    "jobName": "Valheim Shutdown",
-    "jobMessage": "Shutting down valheim server \"Northlands\"",
-    "jobStart": "11/02/2026 08:56",
-    "jobEnd": "11/02/2026 08:58"
-  },
-  {
-    "jobName": "Valheim Shutdown",
-    "jobMessage": "Shutting down valheim server \"Southlands\"",
-    "jobStart": "11/02/2026 08:56",
-    "jobEnd": "11/02/2026 08:58",
-    "cancelled": true
+    "job": "Check for Update (Complex)",
+    "active": false,
+    "server": "Valheim (3)",
+    "command": "",
+    "cronStamp": "0 3 1 * 6",
+    "minute": "00",
+    "hour": "3",
+    "dayOfMonth": null,
+    "month": null,
+    "daysOfWeek": null
   }
 ]

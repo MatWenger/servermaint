@@ -1,72 +1,97 @@
 import { useContext, useEffect, useState } from "react";
-import { bindWSEvent } from "../../utils/websocketEvent";
 import { ConnectionContext } from "../../providers/ConnectionProvider";
-import { dateFormatter } from "../../utils/dates";
+import { bindWSEvent } from "../../utils/websocketEvent";
+
+import { leadingZero } from "../../utils/dates";
 
 import styles from "./jobs.module.css";
-import shared from "./shared.module.css";
 
-export type Job = {
-  jobName: string;
-  jobMessage: string | null;
-  jobStart: string;
-  jobEnd: string | null;
-  cancelled?: boolean;
+export type JobDefinition = {
+  job: string;
+  jobId: string;
+  server: string;
+  serverId: string;
+  active: boolean;
+
+  cronStamp: string;
+
+  minute: string;
+  hour: string;
+  dayOfMonth: string;
+  month: string;
+  dayOfWeek: string;
 };
 
-function Job({ job }: { job: Job }) {
+function ordinal(number: number) {
+  const ordinalMap: Partial<Record<number, string>> = {
+    1: "st",
+    2: "nd",
+    3: "rd",
+    21: "st",
+    22: "nd",
+    23: "rd",
+    31: "st",
+  };
+
+  return `${number}${ordinalMap[number] ?? "th"}`;
+}
+
+function cronToTime(cronStamp: string) {
+  const [minutes, hours, dayOfMonth, _month, dayOfWeek] = cronStamp.split(" ");
+
+  const daysOfWeek = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ];
+
+  let timePeriod = "";
+
+  if (dayOfMonth !== "*" && dayOfWeek === "*") {
+    timePeriod = `Monthly on the ${ordinal(parseInt(dayOfMonth))} at {{TIME}}`;
+  } else if (dayOfWeek !== "*" && dayOfMonth === "*") {
+    timePeriod = `Weekly on ${daysOfWeek[parseInt(dayOfWeek)]} at {{TIME}}`;
+  } else if (dayOfWeek !== "*" && dayOfMonth !== "*") {
+    // cron uses OR, so this would be both the DOM and weekly on the DOW
+    // probably not going to support it in the project, that's complex for a non-technical person
+    timePeriod = `Monthly on the ${ordinal(parseInt(dayOfMonth))} and weekly on ${daysOfWeek[parseInt(dayOfWeek)]} at {{TIME}}`;
+  } else {
+    timePeriod = `Daily at {{TIME}}`;
+  }
+
+  return timePeriod.replace(
+    /{{TIME}}/,
+    `${leadingZero(parseInt(hours))}:${leadingZero(parseInt(minutes))}`,
+  );
+}
+
+function JobListEntry({ job }: { job: JobDefinition }) {
   return (
     <div className={styles.job}>
-      <div
-        className={`${styles.jobStatus} ${job.jobEnd ? styles.ended : ""} ${job.cancelled ? styles.cancelled : ""}`}
-      ></div>
-      <div className={styles.jobDescription}>
-        <div className={styles.jobName}>
-          {job.jobName} {job.cancelled ? "(Cancelled)" : ""}
-        </div>
-        <div className={styles.jobMessage}>{job.jobMessage}</div>
+      <div className={styles.jobName}>
+        {job.job} (server: {job.server})
       </div>
-      <div className={styles.jobRuntime}>{dateFormatter(job.jobStart)}</div>
+      <div className={styles.jobTimeStamps}>
+        <div>{cronToTime(job.cronStamp)}</div>
+        <code>{job.cronStamp}</code>
+      </div>
+      {job.active ? (
+        <button className={`${styles.disableJob} ${styles.jobBtn}`}>
+          Disable Job
+        </button>
+      ) : (
+        <button className={styles.jobBtn}>Enable Job</button>
+      )}
     </div>
   );
 }
 
-function NoJobHeader({}) {
-  return (
-    <div className={styles.noJobContainer}>
-      <div className={styles.noJobIcon}>
-        {/* <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> */}
-        <svg
-          className={shared.icon}
-          width="800px"
-          height="800px"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M3 10H21M7 3V5M17 3V5M6.2 21H17.8C18.9201 21 19.4802 21 19.908 20.782C20.2843 20.5903 20.5903 20.2843 20.782 19.908C21 19.4802 21 18.9201 21 17.8V8.2C21 7.07989 21 6.51984 20.782 6.09202C20.5903 5.71569 20.2843 5.40973 19.908 5.21799C19.4802 5 18.9201 5 17.8 5H6.2C5.0799 5 4.51984 5 4.09202 5.21799C3.71569 5.40973 3.40973 5.71569 3.21799 6.09202C3 6.51984 3 7.07989 3 8.2V17.8C3 18.9201 3 19.4802 3.21799 19.908C3.40973 20.2843 3.71569 20.5903 4.09202 20.782C4.51984 21 5.07989 21 6.2 21Z"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </div>
-      <div className={styles.noJobMessage}>No Jobs Running</div>
-    </div>
-  );
-}
-
-export default function JobsList({
-  activeOnly = false,
-  limit,
-}: {
-  activeOnly?: boolean;
-  limit?: number;
-}) {
-  const [jobs, setJobs] = useState<Job[]>([]);
+export default function Jobs({}) {
+  const [jobs, setJobs] = useState<JobDefinition[]>([]);
 
   const connectionContext = useContext(ConnectionContext);
   const connectionCtxt = connectionContext;
@@ -78,22 +103,10 @@ export default function JobsList({
       if (connectionCtxt?.state.socket) {
         unbind = bindWSEvent(
           connectionCtxt?.state.socket,
-          "job.list",
+          "jobs.list",
           (payload) => {
-            let displayJobCount = 0;
-            setJobs(
-              (payload as Job[])
-                .filter((job) => {
-                  const toReturn = activeOnly
-                    ? job.cancelled !== true && job.jobEnd === null
-                    : true;
-                  if (toReturn) {
-                    displayJobCount++;
-                  }
-                  return toReturn;
-                })
-                .slice(0, limit ? limit : displayJobCount),
-            );
+            const typedPayload = payload as unknown as JobDefinition[];
+            setJobs(typedPayload);
           },
         );
       }
@@ -106,13 +119,14 @@ export default function JobsList({
     };
   }),
     [connectionContext]);
+
+  if (jobs.length === 0) return <>No Jobs Configured</>;
+
   return (
-    <div className={styles.jobList}>
-      {activeOnly && jobs.length === 0 ? (
-        <NoJobHeader />
-      ) : (
-        jobs.map((job) => <Job job={job} />)
-      )}
+    <div className={styles.jobsList}>
+      {jobs.map((job: JobDefinition) => {
+        return <JobListEntry job={job} />;
+      })}
     </div>
   );
 }

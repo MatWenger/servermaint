@@ -5,7 +5,7 @@ import PCStatus from "../widgets/PCStatus";
 import Card from "../shared/Card";
 import { ServerList } from "../widgets/ServerList";
 import { ActivityLog } from "../widgets/ActivityLog";
-import JobsList from "../widgets/Jobs";
+import JobsHistory from "../widgets/JobsHistory";
 
 export default function OverviewPage({}: {}) {
   return (
@@ -36,7 +36,7 @@ export default function OverviewPage({}: {}) {
       </Card>
       <h2> Jobs</h2>
       <Card>
-        <JobsList limit={2} activeOnly={true} />
+        <JobsHistory limit={2} activeOnly={true} />
       </Card>
     </section>
   );

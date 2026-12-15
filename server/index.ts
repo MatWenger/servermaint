@@ -83,7 +83,18 @@ wss.on("connection", (socket: NodeWebSocket) => {
     const jobList = readFileSync("../testdata/jobs.json", "utf8");
     socket.send(
       JSON.stringify({
-        type: "job.list",
+        type: "jobs.list",
+        payload: jobList,
+      }),
+    );
+  }, 2000);
+
+  jobInterval = setInterval(() => {
+    console.log("job history");
+    const jobList = readFileSync("../testdata/jobHistory.json", "utf8");
+    socket.send(
+      JSON.stringify({
+        type: "jobs.history",
         payload: jobList,
       }),
     );

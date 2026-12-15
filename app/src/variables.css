@@ -6,10 +6,10 @@
   --border: #2c3033;
   --btn-main-action-background: #007872;
   --btn-main-action-text: white;
-  --btn-start-action-background: #c5ece8;
-  --btn-start-action-text: #045552;
+  --btn-start-action-text: #c5ece8;
+  --btn-start-action-background: #045552;
   --btn-stop-action-background: #fcdcd5;
-  --btn-stop-action-text: #922925;
+  --btn-stop-action-background: #922925;
   --h1-font-size: 28px;
   --h2-font-size: 16px;
   --card-background: #f3f1ef;
@@ -21,7 +21,7 @@
     sans-serif;
 
   --icon-yellow: #9a8541;
-  --icon-green: #419a65;
+  --icon-green: #419a59;
   --icon-red: #9a4141;
 
   /* lightmode colors */

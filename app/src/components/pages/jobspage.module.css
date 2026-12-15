@@ -1,0 +1,22 @@
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+  h1 {
+    display: inline-block;
+  }
+}
+
+.btn-addJob {
+  background-color: var(--btn-main-action-background);
+  color: white;
+  display: flex;
+  font-size: 14px;
+  flex-direction: row;
+  margin-top: 27px;
+  height: fit-content;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}

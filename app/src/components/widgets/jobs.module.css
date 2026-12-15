@@ -1,86 +1,41 @@
-.noJobIcon,
-.noJobMessage {
-  text-align: center;
-}
-
-.noJobMessage {
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.jobList {
+.jobsList {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-top: 4px;
+  padding: 0;
 }
 
 .job {
+  border-bottom: thin solid var(--border);
   display: flex;
   flex-direction: row;
-  border-bottom: thin solid var(--border);
-  padding-bottom: 4px;
-}
-
-.jobStatus {
-  width: 15%;
-  position: relative;
-  margin-top: 1px;
-}
-.jobStatus::after {
-  height: 28px;
-  width: 28px;
-  display: block;
-  position: absolute;
-  border-radius: 33%;
-  height: 28px;
-  width: 28px;
-  border: thin solid var(--icon-yellow);
-  background-color: var(--icon-yellow);
-  top: -3px;
-  content: "\00BB";
-  color: black;
-  font-size: 30px;
-  font-weight: bold;
-  padding-top: 0;
-  line-height: 24px;
-  text-align: center;
-}
-
-.jobStatus.ended::after {
-  border-color: var(--icon-green);
-  background-color: var(--icon-green);
-  content: "\2714";
-  font-size: 26px;
-  line-height: 30px;
-}
-.jobStatus.cancelled::after {
-  border-color: var(--icon-red);
-  background-color: var(--icon-red);
-  content: "\1F7AB";
-}
-
-.jobDescription {
-  display: flex;
-  width: 80%;
-  flex-direction: column;
-  padding-left: 1em;
+  font-size: 11px;
+  justify-content: space-between;
+  padding: 8px 0;
 }
 
 .jobName {
-  font-size: 12px;
-  font-weight: bold;
+  width: 40%;
 }
 
-.jobMessage {
-  font-size: 10px;
-  height: 1.2em;
-  overflow: hidden;
+.jobTimeStamps {
+  display: flex;
+  flex-direction: column;
+  width: 40%;
 }
 
-.jobRuntime {
-  width: 30%;
-  font-size: 12px;
-  height: 2.3em;
-  overflow: hidden;
+.jobBtn {
+  background: var(--btn-start-action-background);
+  color: white;
+  border-radius: 8px;
+  padding: 6px 4px;
+  height: 32px;
+}
+
+.jobBtn.disableJob {
+  background: var(--btn-stop-action-background);
+}
+
+.disable .job:last-of-type {
+  border-bottom: none;
 }
