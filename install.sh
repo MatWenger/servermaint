@@ -32,9 +32,9 @@ fi
 if ((${#hasMongo} > 0)); then
   echo 'Mongo is installed'
 else 
-  su install_scripts/install_mongo.sh
+  bash install_scripts/install_mongo.sh
 fi
 
-if ["${DEMO_MODE:-false}" = "true"]; then
+if [ "${DEMO_MODE:-false}" = "true" ]; then
   echo "demo mode - we need to init the mongodb"
 fi;

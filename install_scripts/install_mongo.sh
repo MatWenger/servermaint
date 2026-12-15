@@ -1,3 +1,11 @@
+#!/bin/bash
+
+set -euo pipefail
+
+if [ "$(id -u)" -ne 0 ]; then
+  exec sudo bash "$0" "$@"
+fi
+
 sudo apt-get install gnupg curl
 
 curl -fsSL https://pgp.mongodb.com/server-9.asc | \
