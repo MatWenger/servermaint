@@ -44,4 +44,4 @@ RUN bash -c 'export NVM_DIR="$HOME/.nvm"; \
     nvm use default && \
     npm install'
 
-CMD ["bash", "-c", "export NVM_DIR=\"$HOME/.nvm\"; . \"$NVM_DIR/nvm.sh\" && nvm use default && exec npm start"]
+CMD ["bash", "-c"]

@@ -20,14 +20,4 @@ echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg 
 
 apt-get update
 apt-get install -y mongodb-org
-# if this is a docker image:
-mkdir -p /data/db
 
-mongod \
-  --dbpath /data/db \
-  --bind_ip 127.0.0.1 \
-  --logpath /tmp/mongod.log \
-  --fork
-
-# if this is an actual install:
-# systemctl start mongod
