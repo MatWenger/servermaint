@@ -6,10 +6,10 @@ if [ "$(id -u)" -ne 0 ]; then
   exec sudo bash "$0" "$@"
 fi
 
-apt-get install -Y gnupg curl
+apt-get install -y gnupg curl
 
 curl -fsSL https://pgp.mongodb.com/server-9.asc | \
-   sudo gpg -o /usr/share/keyrings/mongodb-server-9.gpg \
+  gpg -o /usr/share/keyrings/mongodb-server-9.gpg \
    --dearmor
 
 ubuntuCodename=$(cat /etc/lsb-release | grep -Po "\DISTRIB_CODENAME=\K[a-z]*")
