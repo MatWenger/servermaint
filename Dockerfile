@@ -11,7 +11,7 @@ RUN apt-get update \
   # always install ca-certs
   ca-certificates \
   #sysstat for measuring tools - this is usually installed on a server, but ubuntu minimal doesn't have it
-  sysstat
+  sysstat \
   ## remove apt universe so we can't install anything else
   && rm -rf /var/lib/apt/lists/*
 
