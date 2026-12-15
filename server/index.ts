@@ -11,6 +11,10 @@ import {
   storageStatus,
 } from "./operations/systemStatus.ts";
 
+const demoMode = process.env.DEMO_MODE || false;
+
+console.log(demoMode);
+
 const app = express();
 const server = createServer(app);
 const frontendDirectory = fileURLToPath(

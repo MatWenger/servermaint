@@ -65,7 +65,7 @@ export function ramStatus(): Promise<string[]> {
   });
 }
 
-function normalizeToGB(storage) {
+function normalizeToGB(storage: string) {
   const transforms: Partial<Record<string, number>> = {
     M: 0.001,
     G: 1,
@@ -103,12 +103,12 @@ export function storageStatus(): Promise<number[]> {
         const storageAvailable =
           regex.exec(output) != null && regex.exec(output)[1] != null
             ? normalizeToGB(regex.exec(output)[1])
-            : 0.0;
+            : "0.0M";
 
         const storageUsed =
           regex.exec(output) != null && regex.exec(output)[2] != null
             ? normalizeToGB(regex.exec(output)[2])
-            : 0.0;
+            : "0.0M";
 
         resolve([storageAvailable, storageUsed]);
       } else {
