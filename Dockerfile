@@ -37,11 +37,13 @@ RUN bash -c 'export NVM_DIR="$HOME/.nvm"; \
 
 EXPOSE 3001
 
-WORKDIR /serverMaint/
+WORKDIR /serverMaint/server
 
 RUN bash -c 'export NVM_DIR="$HOME/.nvm"; \
     . "$NVM_DIR/nvm.sh" && \
     nvm use default && \
     npm install'
 
-CMD ["bash", "../start.sh"]
+WORKDIR /serverMaint
+
+CMD ["bash", "./start.sh"]

@@ -19,4 +19,6 @@ mongod \
 # if this is an actual install:
 # systemctl start mongod
 
+cd server
+
 exec npm start
