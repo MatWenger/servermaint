@@ -6,6 +6,8 @@ uninstallGit=0
 
 hasNodeStr=$(which node)
 
+hasMongo=$(which mongo)
+
 if ((${#hasGitStr} > 0)); then
   echo 'Git is already installed'
 else
@@ -27,3 +29,12 @@ else
   install_scripts/install_node.sh
 fi
 
+if ((${#hasMongo} > 0)); then
+  echo 'Mongo is installed'
+else 
+  su install_scripts/install_mongo.sh
+fi
+
+if ["${DEMO_MODE:-false}" = "true"]; then
+  echo "demo mode - we need to init the mongodb"
+fi;
