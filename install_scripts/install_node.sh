@@ -1,6 +1,13 @@
 #!/bin/bash
 echo 'Installing Node.js and NVM...'
 
+set -euo pipefail
+
+# force sudo
+if [ "$(id -u)" -ne 0 ]; then
+  exec sudo bash "$0" "$@"
+fi
+
 apt-get install -y curl
 
 echo 'Installing NVM (Node Version Manager)...'
