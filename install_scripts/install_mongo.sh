@@ -2,6 +2,7 @@
 
 set -euo pipefail
 
+# force sudo
 if [ "$(id -u)" -ne 0 ]; then
   exec sudo bash "$0" "$@"
 fi
@@ -14,7 +15,7 @@ curl -fsSL https://pgp.mongodb.com/server-9.asc | \
 
 ubuntuCodename=$(cat /etc/lsb-release | grep -Po "\DISTRIB_CODENAME=\K[a-z]*")
 
-echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg ] https://repo.mongodb.org/apt/ubuntu $ubuntuCodename/mongodb-org/9.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg ] https://repo.mongodb.org/apt/ubuntu $ubuntuCodename/mongodb-org/9.0 multiverse" | tee /etc/apt/sources.list.d/mongodb-org-9.0.list
 
 apt-get update
 apt-get install -y mongodb-org
