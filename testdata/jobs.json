@@ -1,6 +1,7 @@
 [
   {
     "job": "Check for Update (Daily)",
+    "id": "2795335b-f114-4d53-af6c-d3e6de7a3f2c",
     "active": false,
     "server": "Valheim (3)",
     "command": "",
@@ -13,6 +14,7 @@
   },
   {
     "job": "Backup (Weekly)",
+    "id": "ff9cd099-e621-40e4-bc69-017b115bf262",
     "active": true,
     "server": "Palworld (1)",
     "command": "",
@@ -25,6 +27,7 @@
   },
   {
     "job": "Check for Update (Monthly)",
+    "id": "5510390b-aea8-4557-bd54-ff4877d7815e",
     "active": false,
     "server": "Palworld (1)",
     "command": "",
@@ -37,6 +40,7 @@
   },
   {
     "job": "Check for Update (Complex)",
+    "id": "413ea627-4415-4b9a-9c25-86c26e506161",
     "active": false,
     "server": "Valheim (3)",
     "command": "",

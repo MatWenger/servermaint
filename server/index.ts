@@ -5,6 +5,11 @@ import { readFileSync } from "node:fs";
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  cpuStatus,
+  ramStatus,
+  storageStatus,
+} from "./operations/systemStatus.ts";
 
 const app = express();
 const server = createServer(app);
@@ -100,13 +105,27 @@ wss.on("connection", (socket: NodeWebSocket) => {
     );
   }, 2000);
 
-  systemInterval = setInterval(() => {
-    console.log("system status");
-    const systemStatus = readFileSync("../testdata/system.json", "utf8");
+  systemInterval = setInterval(async () => {
+    const [cpu, ram, memory] = await Promise.all([
+      cpuStatus(),
+      ramStatus(),
+      storageStatus(),
+    ]);
+    const [ramAvailable, ramUsed] = ram;
+    const [memoryUsed, memoryAvailable] = memory;
+
+    let payload = {
+      cpuUsed: cpu,
+      ramUsed: ramUsed,
+      ramAvailable: ramAvailable,
+      storageUsed: memoryUsed,
+      storageAvailable: memoryAvailable,
+    };
+
     socket.send(
       JSON.stringify({
         type: "system.status",
-        payload: systemStatus,
+        payload: payload,
       }),
     );
   }, 2000);

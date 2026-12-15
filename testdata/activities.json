@@ -1,34 +1,34 @@
 [
   {
-    "id": "001",
+    "id": "8cb61f39-a82b-4043-8adb-34b1dc80b97b",
     "success": true,
     "header": "Palworld started successfully",
     "message": "Server \"Palworld - Friends world\" is running and accepting connections",
     "timestamp": "12/11/2026 14:00:06"
   },
   {
-    "id": "002",
+    "id": "127cac3d-a78a-4a14-b67e-68c3ca4993a1",
     "success": false,
     "header": "Backup Completed",
     "message": "Created backup for server \"Palworld - Friends world\" (5.4GB)",
     "timestamp": "12/11/2026 2:00:06"
   },
   {
-    "id": "003",
+    "id": "6604b096-b642-4ed0-86bc-e684d99c8902",
     "success": false,
     "header": "Stopping Valheim",
     "message": "Shutting down Valheim server",
     "timestamp": "12/10/2026 15:00:06"
   },
   {
-    "id": "004",
+    "id": "67326272-b2e6-41ba-a657-fc0c39f856ea",
     "success": true,
     "header": "Backup Completed",
     "message": "Created backup for server \"Valheim - Northlands\" (4.2GB)",
     "timestamp": "12/10/2026 14:55:57"
   },
   {
-    "id": "005",
+    "id": "29291d50-000a-4d7c-b32a-79e1d33725a2",
     "success": true,
     "header": "Backup Started",
     "message": "Creating backup for server \"Valheim - Northlands\"",

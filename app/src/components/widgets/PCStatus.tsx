@@ -63,7 +63,7 @@ export default function PCStatus({}: {}) {
         </div>
         <div className={styles.widgetData}>
           <span className={styles.widgetHeader}>CPU</span>
-          <span className={styles.widgetValue}>{status.cpuUsed}</span>
+          <span className={styles.widgetValue}>{status.cpuUsed}%</span>
         </div>
         <ProgressBar value={status.cpuUsed} max={100} thresholds={thresholds} />
       </div>
