@@ -8,6 +8,8 @@ hasNodeStr=$(which node)
 
 hasMongo=$(which mongo)
 
+install_scripts/create_and_permiss_user
+
 if ((${#hasGitStr} > 0)); then
   echo 'Git is already installed'
 else
