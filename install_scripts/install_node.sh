@@ -3,8 +3,6 @@ echo 'Installing Node.js and NVM...'
 
 set -euo pipefail
 
-apt-get install -y curl
-
 echo 'Installing NVM (Node Version Manager)...'
 (
   set -o pipefail

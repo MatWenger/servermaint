@@ -9,6 +9,7 @@ RUN apt-get update \
   #install node.js and NPM
   # nodejs npm \
   # always install ca-certs
+  && curl \
   ca-certificates \
   #sysstat for measuring tools - this is usually installed on a machine, but ubuntu minimal doesn't have it
   sysstat \
