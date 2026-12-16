@@ -3,11 +3,6 @@ echo 'Installing MongoDB...'
 
 set -euo pipefail
 
-# force sudo
-if [ "$(id -u)" -ne 0 ]; then
-  exec sudo bash "$0" "$@"
-fi
-
 apt-get install -y gnupg curl
 
 curl -fsSL https://pgp.mongodb.com/server-9.asc | \

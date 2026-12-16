@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# force sudo - docker runs everything as sudo, so we've gotta be careful with that
+if [ "$(id -u)" -ne 0 ]; then
+  exec sudo bash "$0" "$@"
+fi
 
 hasGitStr=$(which git)
 uninstallGit=0
@@ -13,6 +17,7 @@ if ((${#hasGitStr} > 0)); then
   echo 'Git is already installed'
 else
   echo "Installing git. This will be removed after install is complete"
+  sleep 3
   apt-get update && apt-get install -y git || exit 1
   uninstallGit=1
 fi
@@ -24,14 +29,7 @@ fi
   git checkout -b main --track origin/main || exit 1
   mv install.sh.downloaded install.sh || exit 1
 
-bash install_scripts/create_permiss_user.sh
-
-
-if ((${#hasNodeStr} > 0)); then
-  echo 'Node is already installed'
-else
-  bash install_scripts/install_node.sh
-fi
+  bash install_scripts/create_permiss_user.sh
   runuser -u servermaintainer -- bash install_scripts/install_node.sh
 
 
