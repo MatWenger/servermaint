@@ -1,7 +1,8 @@
-import express, { type Request, type Response } from "express";
+import express from "express";
 import { createServer } from "node:http";
 import { WebSocketServer, type WebSocket as NodeWebSocket } from "ws";
 import { readFileSync } from "node:fs";
+import { MongoClient, ServerApiVersion } from "mongodb";
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +21,36 @@ const server = createServer(app);
 const frontendDirectory = fileURLToPath(
   new URL("../app/dist/", import.meta.url),
 );
+const mongoURI = `mongodb://127.0.0.1:27017/`;
+
+const mongoClient = new MongoClient(mongoURI, {
+  serverApi: {
+    version: ServerApiVersion.v1,
+    strict: true,
+    deprecationErrors: true,
+  },
+  maxPoolSize: 100,
+});
+
+async function runStableAPIConnect() {
+  try {
+    // Connect the client to the server (optional starting in v4.7)
+    await mongoClient.connect();
+
+    // Send a ping to confirm a successful connection
+    const result = await mongoClient.db("admin").command({ ping: 1 });
+    console.log(
+      "Pinged your deployment. You successfully connected to MongoDB!",
+    );
+    return result;
+  } finally {
+    // Ensures that the client will close when you finish/error
+    await mongoClient.close();
+  }
+}
+
+await runStableAPIConnect();
+// await mountWebsocket behavior
 
 // Express and WebSocket share the same HTTP server.
 const wss = new WebSocketServer({
@@ -31,7 +62,6 @@ app.use(express.json());
 app.use(express.static(frontendDirectory));
 
 app.post("/api/server/:serverId", async (req, res) => {
-  console.log(req);
   const verb = req.body.verb;
   if (!verb) res.status(400).json({ error: "no verb sent" });
   //POST will contain the verb through 'req.body.verb'
