@@ -28,7 +28,7 @@ if ((${#hasNodeStr} > 0)); then
 else
   install_scripts/install_node
 fi
-  runuser -u servermaintainer -- bash install_scripts/install_node.sh install_scripts/install_node.sh
+  runuser -u servermaintainer -- bash install_scripts/install_node.sh
 
 
 if ((${#hasMongo} > 0)); then
