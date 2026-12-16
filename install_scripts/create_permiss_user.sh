@@ -1,7 +1,7 @@
 if [ -f /.dockerenv ]; then
-  userdel -rf servermaintainer
-  useradd -m servermaintainer
-  passwd -d servermaintainer
+if ! id servermaintainer >/dev/null 2>&1; then
+  useradd -m -s /bin/bash servermaintainer
+fi
 else
   sudo userdel -rf servermaintainer
   sudo useradd -m servermaintainer
