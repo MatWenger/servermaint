@@ -10,9 +10,9 @@ nvm use default
 
 # if this is a docker image:
 if [ -f /.dockerenv ]; then
-  mkdir -p /servermaint/data/db
+  mkdir -p /serverMaint/data/db
   mongod \
-    --dbpath /servermaint/data/db \
+    --dbpath /serverMaint/data/db \
     --bind_ip 127.0.0.1 \
     --logpath /tmp/mongod.log \
     --fork
