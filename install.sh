@@ -8,7 +8,7 @@ hasNodeStr=$(which node)
 
 hasMongo=$(which mongo)
 
-install_scripts/create_permiss_user.sh
+bash install_scripts/create_permiss_user.sh
 
 if ((${#hasGitStr} > 0)); then
   echo 'Git is already installed'
@@ -28,7 +28,7 @@ fi
 if ((${#hasNodeStr} > 0)); then
   echo 'Node is already installed'
 else
-  install_scripts/install_node.sh
+  bash install_scripts/install_node.sh
 fi
   runuser -u servermaintainer -- bash install_scripts/install_node.sh
 
