@@ -33,7 +33,7 @@ mongosh --file testdata/database.js
 
 cd server
 
-exec runuser -u servermaintainer -- bash - c '
+exec runuser -u servermaintainer -- bash -c '
   export NVM_DIR="$HOME/.nvm"
   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
   nvm use default 
