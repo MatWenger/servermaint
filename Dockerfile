@@ -26,6 +26,8 @@ RUN ./install.sh
 # clone the repo
 RUN git clone https://github.com/MatWenger/servermaint /serverMaint
 
+USER servermaintainer
+
 WORKDIR /serverMaint/app
 
 # run npm install and react build

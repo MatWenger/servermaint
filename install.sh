@@ -40,5 +40,5 @@ else
 fi
 
 if [ "${DEMO_MODE:-false}" = "true" ]; then
-  echo "demo mode - we need to init the mongodb"
+  echo "demo mode - we need to init the mongo db"
 fi;
