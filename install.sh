@@ -26,7 +26,7 @@ fi
 if ((${#hasNodeStr} > 0)); then
   echo 'Node is already installed'
 else
-  install_scripts/install_node
+  install_scripts/install_node.sh
 fi
   runuser -u servermaintainer -- bash install_scripts/install_node.sh
 
