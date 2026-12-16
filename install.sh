@@ -22,12 +22,13 @@ fi
   git fetch origin main || exit 1
   git checkout -b main --track origin/main || exit 1
   mv install.sh.downloaded install.sh || exit 1
+
+if ((${#hasNodeStr} > 0)); then
+  echo 'Node is already installed'
+else
+  install_scripts/install_node
 fi
-
-install_scripts/create_permiss_user.sh
-
-# INstall node and NVM for this user
-runuser -u servermaintainer -- bash install_scripts/install_node.sh
+  runuser -u servermaintainer -- bash install_scripts/install_node.sh install_scripts/install_node.sh
 
 
 if ((${#hasMongo} > 0)); then
@@ -39,3 +40,5 @@ fi
 if [ "${DEMO_MODE:-false}" = "true" ]; then
   echo "demo mode - we need to init the mongodb"
 fi;
+
+  install_scripts/create_permiss_user.sh
