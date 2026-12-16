@@ -33,4 +33,4 @@ mongosh --file testdata/database.js
 
 cd server
 
-runuser -u servermaintainer -- exec npm start
+exec runuser -u servermaintainer -- npm start
