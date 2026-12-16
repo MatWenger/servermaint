@@ -21,24 +21,16 @@ else
     echo 'Mongo is running'
   else
     systemctl start mongod;
-    sleep 5
+    sleep 1
   fi
-  mongosh --file testdata/database.js
 fi
 
+sleep 1
 
-
-
-# if this is an actual install:
-# systemctl start mongod
-
-
-# echo $(pwd)
-# cat -n testdata/database.js
-# mongosh --file testdata/database.js
+mongosh --file testdata/database.js
+#IF DEMO MODE
+# mongosh --file data.js
 
 cd server
 
-#IF DEMO MODE
-# mongosh --file data.js
-exec npm start
+runuser -u servermaintainer -- exec npm start
