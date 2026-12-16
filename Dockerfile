@@ -4,7 +4,6 @@ FROM ubuntu:24.04
 RUN apt-get update \
   ## Install step for initial state
   && apt-get install -y --no-install-recommends \ 
-  systemd \
   #install git - test case 1
   # git \ 
   #install node.js and NPM

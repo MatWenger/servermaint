@@ -11,19 +11,21 @@ nvm use default
 # if this is a docker image:
 if [ -f /.dockerenv ]; then
   mkdir -p /data/db
-  # mongod \
-  #   --dbpath /data/db \
-  #   --bind_ip 127.0.0.1 \
-  #   --logpath /tmp/mongod.log \
-  #   --fork
-fi
-
-mongoStatus=$(systemctl status mongod)
-if [ ${#mongoStatus} > 0]; then
-
+  mongod \
+    --dbpath /data/db \
+    --bind_ip 127.0.0.1 \
+    --logpath /tmp/mongod.log \
+    --fork
 else
+  mongoStatus=$(systemctl status mongod)
+  if [ ${#mongoStatus} > 0]; then
 
+  else
+
+  fi
 fi
+
+
 
 
 # if this is an actual install:
