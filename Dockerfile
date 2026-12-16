@@ -26,7 +26,7 @@ RUN ./install.sh
 # clone the repo
 RUN git clone https://github.com/MatWenger/servermaint /serverMaint
 
-RUN chown servermaintainer /serverMaint/
+RUN chown -R servermaintainer /serverMaint/
 
 USER servermaintainer
 
