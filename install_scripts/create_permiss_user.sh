@@ -9,4 +9,4 @@ fi
 #   sudo passwd -d servermaintainer
 # fi
 
-mkdir /var/servermaintainer
+mkdir /home/servermaintainer
