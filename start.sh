@@ -17,12 +17,13 @@ if [ -f /.dockerenv ]; then
     --logpath /tmp/mongod.log \
     --fork
 else
-  mongoStatus=$(systemctl status mongod)
-  if [ ${#mongoStatus} > 0]; then
-
+  if systemctl is-active --quiet mongod; then
+    echo 'Mongo is running'
   else
-
+    systemctl start mongod;
+    sleep 5
   fi
+  mongosh --file testdata/database.js
 fi
 
 
