@@ -8,4 +8,4 @@ database.createCollection("jobs");
 database.jobs.insertOne({ name: "initialCreation" });
 
 database.createCollection("servers");
-database.jobs.insertOne({ name: "initialCreation" });
+database.servers.insertOne({ name: "initialCreation" });

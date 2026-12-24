@@ -66,6 +66,8 @@ export function ramStatus(): Promise<string[]> {
 }
 
 function normalizeToGB(storage: string) {
+  type MemoryUnits = "M" | "G" | "T";
+
   const transforms: Partial<Record<string, number>> = {
     M: 0.001,
     G: 1,
@@ -73,7 +75,7 @@ function normalizeToGB(storage: string) {
   };
 
   const memory = storage.slice(0, storage.length - 1);
-  const unitOfMeasure = storage.slice(-1);
+  const unitOfMeasure: string = storage.slice(-1) || "M";
   return `${parseFloat(memory) * transforms[unitOfMeasure] ? transforms[unitOfMeasure] : 1}`;
 }
 

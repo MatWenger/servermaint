@@ -28,6 +28,9 @@ fi
 sleep 1
 
 mongosh --file testdata/database.js
+echo 'Mongo collections loaded'
+
+sleep 10
 #IF DEMO MODE
 # mongosh --file data.js
 

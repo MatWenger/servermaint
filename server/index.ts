@@ -12,6 +12,9 @@ import {
   storageStatus,
 } from "./operations/systemStatus.ts";
 
+import { createNewServer as DockerCreateNewServer } from "./server_operations/docker/createNewServer.tsx";
+//import { createNewServer as createNewServer } from "./server_operations/createNewServer.tsx";
+
 const demoMode = process.env.DEMO_MODE || false;
 
 console.log(`demoMode: ${demoMode}`);
@@ -50,7 +53,6 @@ async function runStableAPIConnect() {
 }
 
 await runStableAPIConnect();
-// await mountWebsocket behavior
 
 // Express and WebSocket share the same HTTP server.
 const wss = new WebSocketServer({
@@ -65,10 +67,19 @@ const allowedVerbs = ["start", "stop"];
 
 app.post("/api/server/new", async (req, res) => {
   console.log("create new server");
-  const newServerId = crypto.randomUUID();
-  res.status(200).json({
-    serverId: newServerId,
-  });
+  const result = DockerCreateNewServer(mongoClient, "palworld", "server")
+    .then((result) => {
+      res.status(200).json({
+        result,
+      });
+    })
+    .catch((reject) => {
+      res.status(401).json({
+        reject,
+      });
+    });
+
+  console.log(result);
 });
 
 app.post("/api/server/:serverId", async (req, res) => {
