@@ -17,7 +17,7 @@ export function cpuStatus(): Promise<string> {
 
     sar.once("error", reject);
 
-    sar.once("close", (code) => {
+    sar.once("close", (code: number) => {
       if (code === 0) {
         const regex = new RegExp(
           `${new Date().toTimeString().split(" ")[0]} *[A-Z]*\ *([0-9\.]*)`,
@@ -74,10 +74,10 @@ function normalizeToGB(storage: string) {
 
   const memory = storage.slice(0, storage.length - 1);
   const unitOfMeasure = storage.slice(-1);
-  return parseFloat(memory) * transforms[unitOfMeasure];
+  return `${parseFloat(memory) * transforms[unitOfMeasure] ? transforms[unitOfMeasure] : 1}`;
 }
 
-export function storageStatus(): Promise<number[]> {
+export function storageStatus(): Promise<string[]> {
   return new Promise((resolve, reject) => {
     const sar = spawn("df", ["-h", "--local", "--total"], {
       env: { ...process.env, LC_ALL: "C" },

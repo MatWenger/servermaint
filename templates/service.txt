@@ -1,0 +1,9 @@
+[Unit]
+Description=A persistent server for {GAME}
+After=servermaintainer.service
+
+[Service]
+Type=simple
+ExecStart={GAME_COMMAND}
+Restart=always
+User=servermaintainer

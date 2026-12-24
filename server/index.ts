@@ -61,9 +61,22 @@ const wss = new WebSocketServer({
 app.use(express.json());
 app.use(express.static(frontendDirectory));
 
+const allowedVerbs = ["start", "stop"];
+
+app.post("/api/server/new", async (req, res) => {
+  console.log("create new server");
+  const newServerId = crypto.randomUUID();
+  res.status(200).json({
+    serverId: newServerId,
+  });
+});
+
 app.post("/api/server/:serverId", async (req, res) => {
   const verb = req.body.verb;
   if (!verb) res.status(400).json({ error: "no verb sent" });
+  if (allowedVerbs.indexOf(verb) === -1)
+    res.status(422).json({ error: `disallowed verb ${verb} passed` });
+
   //POST will contain the verb through 'req.body.verb'
   //Any other variables will exist is 'req.body' as well.
 

@@ -12,6 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@types/node": "^26.6.12",
     "express": "^5.3.0",
     "mogodb": "^0.0.1-security",
     "mongodb": "^7.10.0",

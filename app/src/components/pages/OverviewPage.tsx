@@ -6,6 +6,7 @@ import Card from "../shared/Card";
 import { ServerList } from "../widgets/ServerList";
 import { ActivityLog } from "../widgets/ActivityLog";
 import JobsHistory from "../widgets/JobsHistory";
+import newServer from "../../api/newServer";
 
 export default function OverviewPage({}: {}) {
   return (
@@ -21,7 +22,9 @@ export default function OverviewPage({}: {}) {
           <h1>Overview</h1>
           <span>Your servers at a glance</span>
         </div>
-        <button className={page_styles["btn-addServer"]}>+ Add Server</button>
+        <button className={page_styles["btn-addServer"]} onClick={newServer}>
+          + Add Server
+        </button>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
         <Card>

@@ -1,0 +1,4 @@
+servermaintainer ALL=(root) NOPASSWD: /usr/bin/systemctl start {GAME}.service
+servermaintainer ALL=(root) NOPASSWD: /usr/bin/systemctl stop {GAME}.service
+servermaintainer ALL=(root) NOPASSWD: /usr/bin/systemctl restart {GAME}.service
+

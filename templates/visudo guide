@@ -1,0 +1,10 @@
+# Validate the template first.
+visudo -cf templates/servermaintainer-sudoers || exit 1
+
+# Install with the required ownership and permissions.
+install -o root -g root -m 0440 \
+  templates/servermaintainer-sudoers \
+  /etc/sudoers.d/servermaintainer
+
+# Validate the full configuration.
+visudo -c
