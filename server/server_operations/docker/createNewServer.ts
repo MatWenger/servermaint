@@ -2,11 +2,11 @@ import { MongoClient } from "mongodb";
 import type { ServerType } from "../../../types/server.ts";
 
 const manifestLocations: Partial<Record<string, string>> = {
-  palworld: "/palworld",
+  palworld: "../../../palworld",
 };
 
 const imageLocations: Partial<Record<string, string>> = {
-  palworld: "/images/palworld",
+  palworld: "/game_heros/palworldsplash.png",
 };
 
 export async function createNewServer(
