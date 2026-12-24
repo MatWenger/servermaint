@@ -101,8 +101,6 @@ app.get("/{*splat}", (req, res) => {
 });
 
 wss.on("connection", (socket: NodeWebSocket) => {
-  const db = mongoClient.db("serverMonitor");
-
   let hcInterval = null;
   let serverInterval = null;
   let jobInterval = null;
@@ -133,6 +131,8 @@ wss.on("connection", (socket: NodeWebSocket) => {
   }, 1000);
 
   serverInterval = setInterval(async () => {
+    await mongoClient.connect();
+    const db = mongoClient.db("serverMonitor");
     const servers = db.collection("servers");
     //find all server documents WITH an ID, to avoid the default one
     const serverList = await servers.find({ id: { $exists: true } }).toArray();
