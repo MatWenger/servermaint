@@ -12,7 +12,7 @@ import {
   storageStatus,
 } from "./operations/systemStatus.ts";
 
-import { createNewServer as DockerCreateNewServer } from "./server_operations/docker/createNewServer.tsx";
+import { createNewServer as DockerCreateNewServer } from "./server_operations/docker/createNewServer.ts";
 //import { createNewServer as createNewServer } from "./server_operations/createNewServer.tsx";
 
 const demoMode = process.env.DEMO_MODE || false;
