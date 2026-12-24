@@ -1,5 +1,5 @@
 import { MongoClient } from "mongodb";
-import { ServerType } from "../../../types/server.ts";
+import type { ServerType } from "../../../types/server.ts";
 
 const manifestLocations: Partial<Record<string, string>> = {
   palworld: "/palworld",
