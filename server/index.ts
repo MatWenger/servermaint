@@ -67,8 +67,8 @@ app.use(express.static(frontendDirectory));
 const allowedVerbs = ["start", "stop"];
 
 app.post("/api/server/new", async (req, res) => {
-  console.log("create new server");
-  const result = DockerCreateNewServer(mongoClient, "palworld", "server")
+  const body = req.body;
+  const result = DockerCreateNewServer(mongoClient, body.game, body.name)
     .then((result) => {
       res.status(200).json({
         result,

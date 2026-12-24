@@ -22,7 +22,13 @@ export type WSEvent = {
 export function bindWSEvent(
   connection: WebSocket,
   eventName: string,
-  callback: (payload: object | string | ServerStatus) => void,
+  callback: (
+    payload:
+      | { status: string; manifests: string[] }
+      | object
+      | string
+      | ServerStatus,
+  ) => void,
 ) {
   const handler = (WSEvent: WSEvent) => {
     const { event, payload } = parseWSEvent(WSEvent.data);
