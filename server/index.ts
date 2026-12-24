@@ -135,7 +135,8 @@ wss.on("connection", (socket: NodeWebSocket) => {
   serverInterval = setInterval(async () => {
     const servers = db.collection("servers");
     //find all server documents WITH an ID, to avoid the default one
-    const serverList = servers.find({ id: { $exists: true } });
+    const serverList = await servers.find({ id: { $exists: true } });
+    console.log(serverList);
     socket.send(
       JSON.stringify({
         type: "server.list",
