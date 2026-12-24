@@ -13,6 +13,7 @@ import {
 } from "./operations/systemStatus.ts";
 
 import { createNewServer as DockerCreateNewServer } from "./server_operations/docker/createNewServer.ts";
+import availableManifests from "./operations/availableManifests.ts";
 //import { createNewServer as createNewServer } from "./server_operations/createNewServer.tsx";
 
 const demoMode = process.env.DEMO_MODE || false;
@@ -100,7 +101,10 @@ app.get("/{*splat}", (req, res) => {
   res.sendFile(path.join(frontendDirectory, "index.html"));
 });
 
-wss.on("connection", (socket: NodeWebSocket) => {
+wss.on("connection", async (socket: NodeWebSocket) => {
+  await mongoClient.connect();
+  const db = mongoClient.db("serverMonitor");
+
   let hcInterval = null;
   let serverInterval = null;
   let jobInterval = null;
@@ -108,8 +112,6 @@ wss.on("connection", (socket: NodeWebSocket) => {
   let settingsInterval = null;
   let activiesInterval = null;
   let notificationsInterval = null;
-
-  console.log("WebSocket client connected");
 
   socket.on("error", console.error);
 
@@ -120,23 +122,20 @@ wss.on("connection", (socket: NodeWebSocket) => {
     }),
   );
 
-  hcInterval = setInterval(() => {
+  hcInterval = setInterval(async () => {
     console.log("server status");
+    const manifests = await availableManifests();
     socket.send(
       JSON.stringify({
         type: "server.status",
-        payload: { status: "running" },
+        payload: { status: "running", manifests: manifests },
       }),
     );
   }, 1000);
 
   serverInterval = setInterval(async () => {
-    await mongoClient.connect();
-    const db = mongoClient.db("serverMonitor");
     const servers = db.collection("servers");
-    //find all server documents WITH an ID, to avoid the default one
     const serverList = await servers.find({ id: { $exists: true } }).toArray();
-    console.log(serverList);
     socket.send(
       JSON.stringify({
         type: "server.list",

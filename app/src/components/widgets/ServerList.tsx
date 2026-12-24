@@ -68,11 +68,18 @@ function Server({ serverData }: { serverData: any }) {
               Uptime <br />
               {calculateDuration(serverData.startTime, new Date())}
             </div>
-          ) : (
+          ) : serverData.endTime ? (
             <div>
               Last Active <br />
               {dateFormatter(serverData.endTime)}
             </div>
+          ) : (
+            <>
+              <div>
+                Last Active <br />
+                Never
+              </div>
+            </>
           )}
         </div>
         <div

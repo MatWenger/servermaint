@@ -75,7 +75,7 @@ function normalizeToGB(storage: string) {
   };
 
   const memory = storage.slice(0, storage.length - 1);
-  const unitOfMeasure: string = storage.slice(-1) || "M";
+  const unitOfMeasure: string = storage.slice(-1) || "G";
   return `${parseFloat(memory) * transforms[unitOfMeasure] ? transforms[unitOfMeasure] : 1}`;
 }
 
